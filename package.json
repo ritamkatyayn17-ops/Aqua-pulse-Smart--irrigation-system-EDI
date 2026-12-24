@@ -1,0 +1,14 @@
+{
+  "name": "aquapulse",
+  "private": true,
+  "type": "module",
+  "description": "AquaPulse smart irrigation: ESP32 + weather + AI, hosted on Vercel",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "local": "node tools/local_server.js",
+    "simulate": "node tools/simulate_device.js",
+    "test": "node --test tests/"
+  }
+}

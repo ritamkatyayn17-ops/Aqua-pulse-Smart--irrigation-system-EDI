@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AquaPulse
+.env
+.env.*
+!.env.example
+node_modules/
+.data/
+firmware/config.py
+.vercel
