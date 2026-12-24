@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b201a">
+  <title>AquaPulse | Offline</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8f3;color:#14241f;
+      font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px;text-align:center}
+    img{width:96px;height:96px;border-radius:22px}
+    h1{font-size:22px;margin:16px 0 6px}
+    p{color:#5d6f69;max-width:360px;margin:0 auto 18px}
+    button{border:0;border-radius:10px;background:#177454;color:#fff;font:inherit;font-weight:700;padding:12px 18px;min-height:44px}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icons/icon-192.png" alt="AquaPulse">
+    <h1>You're offline</h1>
+    <p>Live readings need the internet. Your plants are still safe: the ESP32 waters very dry plants by itself when it can't reach the website.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

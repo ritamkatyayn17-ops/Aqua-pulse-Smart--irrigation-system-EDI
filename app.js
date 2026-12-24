@@ -173,6 +173,23 @@
       + `<td>${pct(f.macroF1)}</td><td>${pct(f.highRecall)}</td><td>${pct(f.highPrecision)}</td></tr>`).join('');
   }).catch(() => { $('modelSub').textContent = 'Could not load data/knn_cv.json (run: npm run cv).'; });
 
+  // ---------- installable app (PWA) ----------
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  let installEvent = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installEvent = e;
+    if ($('installBtn')) return;
+    const b = document.createElement('button');
+    b.id = 'installBtn'; b.type = 'button'; b.className = 'mode live'; b.textContent = '⬇ Install app';
+    b.addEventListener('click', async () => { installEvent.prompt(); await installEvent.userChoice; b.remove(); });
+    $('modeBtn').before(b);
+  });
+  window.addEventListener('offline', () => { $('errBanner').hidden = false; $('errText').textContent = 'You are offline. Showing the last data loaded.'; });
+  window.addEventListener('online', refresh);
+
   window.AquaPulse = { state: null, isDemo: () => demo, esc };
   start();
 })();

@@ -118,3 +118,17 @@ picks the simple, safe option. Change any of them later if you disagree.
     Hindi/Marathi voice depends on the phone's installed voices.
 36. **No chat history is sent to Gemini.** Each question is answered from fresh readings,
     which keeps prompts small and avoids old numbers being repeated as if current.
+
+## Stage 5: Phone app (PWA)
+
+37. **Installable web app (PWA)**, not a store app: free, no developer account, the same
+    code as the website. Android Chrome shows "Install app"; on iPhone use
+    Share → "Add to Home Screen".
+38. **Original icon:** a water drop with a leaf and a heartbeat-style "pulse" line, drawn
+    as `icons/icon.svg` and exported to PNG (192, 512, maskable 512) with headless Chrome.
+39. **Offline:** the app shell is cached so the app still opens. **Live data is never
+    cached**: when offline, the app says "You are offline. Live readings need the
+    internet" instead of showing old readings as if they were current.
+40. **Checked in headless Chrome** (Pixel-sized phone emulation): no sideways scrolling,
+    Chrome reports zero installability errors, the service worker activates, and with the
+    server stopped the cached app opens with the offline message.
