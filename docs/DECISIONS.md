@@ -89,3 +89,32 @@ picks the simple, safe option. Change any of them later if you disagree.
     Visitors are identified by a salted hash of their IP, never the raw IP.
 28. **No framework or build step:** plain HTML/CSS/JS, so Vercel serves it as-is and it's
     easy to explain.
+
+## Stage 4: Talk to your plant
+
+29. **Gemini model `gemini-3.5-flash-lite`** (free tier, stable, recommended by Google's
+    model page for new projects in Dec 2026), through the **Interactions API**
+    (`/v1beta/interactions`), which Google now recommends over the older `generateContent`.
+    The model name lives in `GEMINI_MODEL` only. `store: false` is sent so Google doesn't
+    keep the conversation for later retrieval. Free-tier prompts may be used by Google to
+    improve its products, so the chat sends plant readings only.
+30. **Our code owns the facts.** The server builds a FACTS object (soil, temperature,
+    rain chance, decision, rule) and the **proof card** from its own data; Gemini only
+    turns it into friendly words. The proof card is shown even when Gemini fails.
+31. **"What if" = extract → check → simulate → explain.** Gemini (or, if it's down, a
+    simple regex that understands English/Hindi/Marathi keywords) pulls out numbers. Our
+    code rejects impossible values (e.g. soil 150%), runs the real `predict.js` +
+    `decide.js`, and labels the result **Simulation**. Cooldown is ignored in simulations.
+32. **No controls in chat.** The chat endpoint has no code path that queues watering or
+    changes settings. The prompt also tells Gemini to point to the PIN-protected button.
+    User text is marked as untrusted in the prompt.
+33. **Limits:** 300 characters per message, 6 messages per minute and 60 per day per
+    visitor. The "what if" extraction call only runs when the message looks like a
+    question with numbers or "if", to save free quota.
+34. **Fallback answers** in English, Hindi and Marathi are written by our code from the
+    real data, labelled "Simple answer (AI unavailable)".
+35. **Voice:** the browser's built-in speech recognition (mic button, shown only if the
+    browser supports it) and speech synthesis (🔈/🔊 toggle). Typing always works.
+    Hindi/Marathi voice depends on the phone's installed voices.
+36. **No chat history is sent to Gemini.** Each question is answered from fresh readings,
+    which keeps prompts small and avoids old numbers being repeated as if current.
