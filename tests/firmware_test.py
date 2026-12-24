@@ -395,6 +395,43 @@ class FirmwareTests(unittest.TestCase):
         self.assertEqual(last[PUMP], OFF)
         self.assertEqual(last[16], OFF)
 
+    def test_random_server_replies_never_break_safety(self):
+        import random
+        rnd = random.Random(7)
+        reset(COOLDOWN_S=600, MAX_WATERINGS_PER_DAY=6)
+        ADC_VALUES[35] = 4095                       # plant 2 sensor is faulty the whole time
+        d = main.Device()
+        for _ in range(300):
+            ADC_VALUES[34] = rnd.choice([3300, 2900, 2450, 1500])
+            ADC_VALUES[32] = rnd.choice([3300, 2900, 2450, 1500])
+            NET["connected"] = rnd.random() > 0.15
+            SERVER["error"] = OSError("down") if rnd.random() < 0.1 else None
+            zones = [{"id": i, "water": rnd.random() < 0.6, "seconds": rnd.choice([0, 5, 20, 21, 600, -3, "x"]),
+                      "rule": "R5", "reason": "fuzz"} for i in (1, 2, 3)]
+            manual = [{"zone": rnd.choice([1, 3, 7]), "seconds": rnd.choice([10, 99])}] if rnd.random() < 0.1 else []
+            SERVER["reply"] = Response({"ok": True, "zones": zones, "manual": manual})
+            d.cycle()
+            CLOCK.sleep(rnd.choice([30, 60, 300, 900]))
+        # pump never on more than 20 s, never with all valves closed, max one valve open
+        for start, end in relay_on_periods(PUMP):
+            self.assertIsNotNone(end)
+            self.assertLessEqual(end - start, 20.0001)
+        state = {16: OFF, 17: OFF, 18: OFF, 19: OFF}
+        for _, p, v in EVENTS:
+            state[p] = v
+            opened = sum(1 for x in VALVES if state[x] == ON)
+            self.assertLessEqual(opened, 1)
+            if state[PUMP] == ON:
+                self.assertEqual(opened, 1)
+        self.assertFalse(ever_on(17), "faulty plant 2 must never be watered automatically")
+        # waterings of the same plant are at least 60 s apart (the manual minimum);
+        # the 600 s automatic cooldown itself is tested in test_cooldown_and_daily_limit
+        for pin in (16, 18):
+            starts = [s for s, _ in relay_on_periods(pin)]
+            for a, b in zip(starts, starts[1:]):
+                self.assertGreaterEqual(b - a, 60)
+        self.assertTrue(relay_on_periods(16), "fuzz should have produced some watering")
+
     def test_dht_failure_still_reports(self):
         reset()
         DHT_VALUES["fail"] = True

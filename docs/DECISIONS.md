@@ -132,3 +132,16 @@ picks the simple, safe option. Change any of them later if you disagree.
 40. **Checked in headless Chrome** (Pixel-sized phone emulation): no sideways scrolling,
     Chrome reports zero installability errors, the service worker activates, and with the
     server stopped the cached app opens with the offline message.
+
+## Stage 6: Checks
+
+41. **`npm run test:all`** runs every check: 33 Node tests (rules, storage, endpoints,
+    chat, PWA, a sweep of 10,000+ rule combinations for unsafe watering), 17 firmware tests
+    (fake pins, including 300 random server replies), the end-to-end firmware ↔ backend
+    test over real HTTP, and the secret scan.
+42. **Secret scan** (`npm run check:secrets`) checks every publishable file and the git
+    history for Supabase/Gemini keys, JWTs, filled-in env values, WiFi passwords and device
+    keys, and confirms `.env`, `firmware/config.py` and `.data/` are git-ignored. It was
+    tested with a planted fake key.
+43. **`.vercelignore`** keeps tests, tools and firmware off the public website (they
+    contain no secrets, but there's no reason to publish them).
