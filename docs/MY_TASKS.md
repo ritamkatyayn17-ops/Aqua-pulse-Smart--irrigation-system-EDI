@@ -58,9 +58,9 @@ Vercel → project → **Settings** → **Environment Variables**. Add each one 
 |---|---|
 | `FARM_LAT` | your college's latitude (Google Maps → right-click the spot → click the numbers to copy) |
 | `FARM_LON` | longitude |
-| `DEVICE_KEY` | a long random password. Make one with: `node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"` |
-| `WATER_PIN` | 4-8 digits for the "Water now" button. Tell only your team |
-| `IP_HASH_SALT` | any random text (same command as DEVICE_KEY) |
+| `DEVICE_KEY` | **already made**: copy it from the `.env` file on this laptop |
+| `WATER_PIN` | **already made** (6 digits): copy it from `.env`. Tell only your team |
+| `IP_HASH_SALT` | **already made**: copy it from `.env` |
 | `SUPABASE_URL` | from step 2 |
 | `SUPABASE_SECRET_KEY` | from step 2 |
 | `GEMINI_API_KEY` | from step 3 |
@@ -80,12 +80,11 @@ Then **Deployments** → latest → **⋯** → **Redeploy** (settings only appl
 3. Open the site on your phone → Chrome menu → **Install app** (iPhone: Share → **Add to Home Screen**).
 4. Open a plant → **Talk to me** → ask "How are you?" and "What if the soil was 10%?".
 
-## 6. Your laptop `.env` (2 min, optional)
+## 6. Your laptop `.env` (1 min)
 
-```sh
-cp .env.example .env     # then fill in the same values as Vercel
-npm run local            # http://localhost:3000
-```
+Already created (git-ignored) with a random `DEVICE_KEY`, `WATER_PIN` and `IP_HASH_SALT`.
+Open it and add the same `FARM_LAT`/`FARM_LON`, Supabase and Gemini values you put in Vercel.
+To run the site on your laptop: `npm run local` → http://localhost:3000
 
 ## 7. ESP32 settings (before Monday)
 
@@ -93,7 +92,7 @@ Edit `firmware/config.py` (git-ignored, so your passwords stay private):
 
 - `WIFI_SSID` / `WIFI_PASSWORD`: the **phone hotspot** you'll use on Monday
 - `SERVER_URL = "https://aquapulse-phi.vercel.app/api/reading"`
-- `DEVICE_KEY`: exactly the same as in Vercel
+- `DEVICE_KEY`: already filled in, and it matches `.env`. Don't change it unless you change it in Vercel too
 - leave `TEST_MODE = True`
 
 ## 8. Questions to settle
