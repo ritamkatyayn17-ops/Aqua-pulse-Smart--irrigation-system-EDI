@@ -42,3 +42,26 @@ picks the simple, safe option. Change any of them later if you disagree.
     `lib/`, which would silently keep the code off GitHub and Vercel.
 13. **Placeholder plants** "Plant 1/2/3" growing Wheat/Maize/Rice (the dataset only
     knows Wheat, Maize, Rice, Cotton, Potato and Sugarcane). Change them in `server/config.js`.
+
+## Stage 2: ESP32 (MicroPython)
+
+14. **MicroPython, not Arduino C++**, because the board already runs MicroPython
+    v1.29.0 in Thonny and you know Python. No libraries to install: `machine`, `dht`,
+    `network` and `requests` are built in.
+15. **`TEST_MODE = True` by default.** Relay pins are still set to OFF (that's always
+    safe), but nothing is ever switched ON. `config.py` is git-ignored; `config.example.py` is the template.
+16. **The ESP32 has its own limits**, which apply whatever the server says:
+    20 s hard cap, 10 min cooldown per plant, 6 waterings per plant per 24 h,
+    no automatic watering on a sensor fault, one plant at a time.
+17. **"Water now" (manual) may run even with a sensor fault** (a person decided),
+    but still capped at 20 s, at least 60 s apart, and inside the daily limit.
+18. **Offline backup:** if WiFi or the server fails, water only plants below 20%
+    with a healthy sensor, for 8 s. It retries the server every cycle and reports
+    offline waterings next time it's online.
+19. **Watchdog only when `TEST_MODE = False`.** Once started, the ESP32 watchdog can't be
+    stopped, so pressing Stop in Thonny would reboot the board after 2 minutes. That's
+    annoying while testing, so it's off in test mode.
+20. **Median of 9 readings** per soil sensor, to ignore electrical spikes.
+21. **Readings every 60 s** (the server can change this) so the website updates quickly
+    for the demo. It can be raised to 300 s later to save power and data.
+22. **Wokwi uses a DHT22, LEDs and knobs** because Wokwi has no DHT11 or soil sensor parts.
