@@ -65,3 +65,27 @@ picks the simple, safe option. Change any of them later if you disagree.
 21. **Readings every 60 s** (the server can change this) so the website updates quickly
     for the demo. It can be raised to 300 s later to save power and data.
 22. **Wokwi uses a DHT22, LEDs and knobs** because Wokwi has no DHT11 or soil sensor parts.
+
+## Stage 3: Dashboard
+
+23. **The old planner moved to `planner.html`** (kept, not deleted) and the new live
+    dashboard is `index.html`. The planner's 99.8% table is now labelled as supplied
+    metrics from a different model, with a link to the real numbers.
+24. **Honest model numbers:** `npm run cv` runs stratified 5-fold cross-validation of
+    our own KNN (ranges rebuilt from each training fold, seed 42) and saves
+    `data/knn_cv.json`, which the dashboard shows. Result: **85.4% accuracy, 67.0%
+    balanced accuracy, High recall 28.2%, High precision 81.0%**. Because High recall
+    is low, the soil-moisture rules (R3/R5) do the real safety work and the AI need
+    only sets the watering time.
+25. **DEMO MODE** (`?demo=1` or the button in the header) makes up sensor readings that
+    drift with the clock, including a "check sensor" phase for plant 3 for 3 minutes in
+    every 10. They go through the real weather, model and rules. Demo data is never saved,
+    and "Water now" is disabled in demo mode. A yellow banner says DEMO MODE.
+26. **"ESP32 offline"** shows when no reading has arrived for 3 minutes (3 missed
+    60-second checks).
+27. **"Water now"** needs `WATER_PIN` on the server. The PIN is checked on the server only,
+    5 wrong tries per visitor per 15 minutes, max 10 commands per visitor per hour,
+    1-20 s. A command expires after 10 minutes and is delivered to the ESP32 only once.
+    Visitors are identified by a salted hash of their IP, never the raw IP.
+28. **No framework or build step:** plain HTML/CSS/JS, so Vercel serves it as-is and it's
+    easy to explain.

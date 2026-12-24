@@ -1,0 +1,90 @@
+{
+  "model": "7-nearest-neighbours (server/predict.js)",
+  "method": "Stratified 5-fold cross-validation, seed 42, 8018 rows",
+  "generatedAt": "2026-12-24T18:29:34.220Z",
+  "mean": {
+    "accuracy": 0.8539529767221842,
+    "balancedAccuracy": 0.6701595591199608,
+    "macroF1": 0.7095069289571448,
+    "highRecall": 0.2822404371584699,
+    "highPrecision": 0.809981419546637
+  },
+  "classCounts": {
+    "Low": 4592,
+    "Medium": 3125,
+    "High": 301
+  },
+  "confusion": {
+    "labels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "rows": "actual",
+    "cols": "predicted",
+    "matrix": [
+      [
+        4261,
+        330,
+        1
+      ],
+      [
+        605,
+        2501,
+        19
+      ],
+      [
+        3,
+        213,
+        85
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n": 1605,
+      "accuracy": 0.8529595015576324,
+      "balancedAccuracy": 0.6840703211497411,
+      "macroF1": 0.7280147559508178,
+      "highRecall": 0.32786885245901637,
+      "highPrecision": 0.8695652173913043
+    },
+    {
+      "fold": 2,
+      "n": 1604,
+      "accuracy": 0.8609725685785536,
+      "balancedAccuracy": 0.6706673437311087,
+      "macroF1": 0.7092468957254155,
+      "highRecall": 0.26666666666666666,
+      "highPrecision": 0.8
+    },
+    {
+      "fold": 3,
+      "n": 1603,
+      "accuracy": 0.8459139114160948,
+      "balancedAccuracy": 0.6481388525780684,
+      "macroF1": 0.684533299304,
+      "highRecall": 0.23333333333333334,
+      "highPrecision": 0.7777777777777778
+    },
+    {
+      "fold": 4,
+      "n": 1603,
+      "accuracy": 0.8615096693699313,
+      "balancedAccuracy": 0.6661539578794481,
+      "macroF1": 0.7045375581960949,
+      "highRecall": 0.25,
+      "highPrecision": 0.8333333333333334
+    },
+    {
+      "fold": 5,
+      "n": 1603,
+      "accuracy": 0.8484092326887087,
+      "balancedAccuracy": 0.6817673202614379,
+      "macroF1": 0.721202135609396,
+      "highRecall": 0.3333333333333333,
+      "highPrecision": 0.7692307692307693
+    }
+  ]
+}
