@@ -19,30 +19,34 @@ checks the weather and an AI model before watering, a live dashboard / phone app
 ## Folders
 
 ```
-api/          Vercel endpoints: reading (ESP32), status (dashboard), water (Water now), chat
-server/       shared logic: model, rules, sensor checks, weather, storage, Gemini
+api/          Vercel Python functions: reading (ESP32), status (dashboard), water, chat
+backend/      Python logic: AI model, rules, sensor checks, weather, storage, Gemini
 firmware/     ESP32 MicroPython: main.py, test_hardware.py, config.example.py, wokwi/
 supabase/     schema.sql (tables + row level security)
-tools/        local server, fake ESP32, cross-validation, secret scan
-tests/        automated tests (Node + Python)
+tools/        local server, fake ESP32, cross-validation, secret scan, run_all_checks
+tests/        automated tests (Python)
 index.html    dashboard (app.js, chat.js, styles.css, sw.js, manifest, icons/)
 planner.html  the original planner page
 data/         knn_cv.json (honest 5-fold results of our model)
 ```
 
-## Run it on a laptop (needs Node 18+ and Python 3)
+## Languages
+
+- **Python**: the backend (`api/`, `backend/`), the ESP32 program (MicroPython), tools and tests
+- **HTML / CSS / JavaScript**: only the website in the browser (`index.html`, `app.js`, `chat.js`)
+
+## Run it on a laptop (needs Python 3.10+)
 
 ```sh
-cp .env.example .env      # optional: fill in keys (works without them)
-npm run local             # website + API on http://localhost:3000
-npm run simulate          # in a second terminal: a fake ESP32 sends readings
-npm run test:all          # every test + secret scan
-npm run cv                # re-run the 5-fold cross-validation
+python3 tools/local_server.py       # website + API on http://localhost:3000
+python3 tools/simulate_device.py    # in a second terminal: a fake ESP32 sends readings
+python3 tools/run_all_checks.py     # every test + secret scan
+python3 tools/cross_validate.py     # re-run the 5-fold cross-validation
 ```
 
-No packages to install: the backend uses only Node's built-in modules.
+No packages to install: the backend uses only Python's standard library.
 
 ## Deploy
 
-Push to GitHub; Vercel deploys automatically (no build step). Set the environment
+Push to GitHub; Vercel deploys automatically (Python 3.12, no packages, no build step). Set the environment
 variables listed in `.env.example` in Vercel. See [docs/MY_TASKS.md](docs/MY_TASKS.md).

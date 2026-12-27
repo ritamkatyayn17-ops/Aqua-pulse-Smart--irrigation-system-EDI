@@ -1,7 +1,7 @@
 """End-to-end: the REAL firmware/main.py (fake pins) talking over HTTP to the
-REAL backend running on this laptop.   Run: npm run test:e2e
+REAL backend running on this laptop.   Run: python3 tests/firmware_e2e.py
 
-Starts tools/local_server.js on port 3199 with a test device key, runs a few
+Starts tools/local_server.py on port 3199 with a test device key, runs a few
 firmware cycles, and checks the decisions came from the server.
 """
 import json
@@ -48,7 +48,7 @@ def main():
     store = os.path.join(data_dir, "store.json")
     if os.path.exists(store):
         os.rename(store, store + ".bak")
-    server = subprocess.Popen(["node", "tools/local_server.js"], cwd=ROOT, env=env,
+    server = subprocess.Popen([sys.executable, "tools/local_server.py"], cwd=ROOT, env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     failures = []
     try:

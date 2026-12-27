@@ -171,7 +171,7 @@
     $('modelSub').textContent = `Our 7-nearest-neighbour model, tested with ${cv.method}.`;
     $('foldBody').innerHTML = cv.folds.map(f => `<tr><td>${f.fold}</td><td>${pct(f.accuracy)}</td><td>${pct(f.balancedAccuracy)}</td>`
       + `<td>${pct(f.macroF1)}</td><td>${pct(f.highRecall)}</td><td>${pct(f.highPrecision)}</td></tr>`).join('');
-  }).catch(() => { $('modelSub').textContent = 'Could not load data/knn_cv.json (run: npm run cv).'; });
+  }).catch(() => { $('modelSub').textContent = 'Could not load data/knn_cv.json (run: python3 tools/cross_validate.py).'; });
 
   // ---------- installable app (PWA) ----------
   if ('serviceWorker' in navigator) {

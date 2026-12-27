@@ -35,15 +35,16 @@ real numbers.
 - **TEST_MODE** prints what it would do without switching anything. A **watchdog** restarts
   it if it ever freezes. All relays are switched OFF at start-up, after any error and on exit.
 
-**2. The website backend (`api/` and `server/`, JavaScript on Vercel)**
-- `api/reading.js`: receives ESP32 readings (protected by a device key).
-- `server/sensors.js`: checks every value. A bad DHT11 reading is replaced by the weather value.
-- `server/predict.js`: the **AI model**, 7-nearest-neighbours on our 8,018-row dataset.
-- `server/decide.js`: the 7 rules (below).
-- `server/storage.js`: saves to Supabase (secret key only on the server).
-- `api/status.js`: the dashboard's data, plus DEMO MODE.
-- `api/water.js`: the PIN-protected "Water now" button.
-- `api/chat.js`: "Talk to your plant".
+**2. The website backend (`api/` and `backend/`, Python on Vercel)**
+- `api/reading.py`: receives ESP32 readings (protected by a device key).
+- `backend/sensors.py`: checks every value. A bad DHT11 reading is replaced by the weather value.
+- `backend/predict.py`: the **AI model**, 7-nearest-neighbours on our 8,018-row dataset, written in plain Python.
+- `backend/decide.py`: the 7 rules (below).
+- `backend/storage.py`: saves to Supabase (secret key only on the server).
+- `api/status.py`: the dashboard's data, plus DEMO MODE.
+- `api/water.py`: the PIN-protected "Water now" button.
+- `api/chat.py`: "Talk to your plant".
+- All endpoint logic is in `backend/endpoints.py`; the `api/` files only connect it to Vercel.
 
 **3. The dashboard (`index.html`, `app.js`, `chat.js`)**: 3 plant cards, weather, warnings,
 honest model numbers. An installable phone app (PWA) with an offline message.

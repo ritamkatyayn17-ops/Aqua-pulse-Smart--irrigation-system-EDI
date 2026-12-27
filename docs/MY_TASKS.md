@@ -14,7 +14,7 @@ The work is on the branch `feature/aquapulse-full-build`, one commit per stage. 
 
 ```sh
 git log --oneline main..feature/aquapulse-full-build   # see the 6 commits
-npm run test:all                                       # everything should pass
+python3 tools/run_all_checks.py                        # everything should pass
 git push -u origin feature/aquapulse-full-build
 ```
 
@@ -73,7 +73,7 @@ Then **Deployments** → latest → **⋯** → **Redeploy** (settings only appl
 1. Open `https://aquapulse-phi.vercel.app/api/status`. You should see `"ok": true` and `"storage": "supabase"`.
 2. From the project folder, pretend to be the ESP32 against the real site:
    ```sh
-   npm run simulate -- --url https://aquapulse-phi.vercel.app/api/reading --key YOUR_DEVICE_KEY --ticks 3
+   python3 tools/simulate_device.py --url https://aquapulse-phi.vercel.app/api/reading --ticks 3
    ```
    The dashboard should show the readings within 15 seconds. **Then delete the test data**
    so Monday starts clean: Supabase → SQL Editor → `delete from readings; delete from waterings;`
@@ -84,7 +84,7 @@ Then **Deployments** → latest → **⋯** → **Redeploy** (settings only appl
 
 Already created (git-ignored) with a random `DEVICE_KEY`, `WATER_PIN` and `IP_HASH_SALT`.
 Open it and add the same `FARM_LAT`/`FARM_LON`, Supabase and Gemini values you put in Vercel.
-To run the site on your laptop: `npm run local` → http://localhost:3000
+To run the site on your laptop: `python3 tools/local_server.py` → http://localhost:3000
 
 ## 7. ESP32 settings (before Monday)
 
@@ -97,7 +97,7 @@ Edit `firmware/config.py` (git-ignored, so your passwords stay private):
 
 ## 8. Questions to settle
 
-- **Plant names and crops:** ask your friend, then edit `ZONES` in `server/config.js`
+- **Plant names and crops:** ask your friend, then edit `ZONES` in `backend/config.py`
   (crop must be Wheat, Maize, Rice, Cotton, Potato or Sugarcane, or the AI can't match it).
 - **Rainfall unit:** ask your friend what `Rainfall_mm` in the dataset means (seasonal? yearly?).
   If seasonal, set `SEASONAL_RAINFALL_MM` in Vercel to your area's typical value.

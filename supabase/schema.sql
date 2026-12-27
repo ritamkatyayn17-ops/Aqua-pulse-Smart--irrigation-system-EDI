@@ -25,7 +25,7 @@ create table if not exists public.decisions (
   soil        real,
   raw         integer,
   status      text not null,           -- ok | water | check_sensor
-  rule        text not null,           -- R1..R7 (see server/decide.js)
+  rule        text not null,           -- R1..R7 (see backend/decide.py)
   water       boolean not null,
   seconds     smallint not null default 0 check (seconds between 0 and 20),
   need        text,                    -- AI need: Low | Medium | High

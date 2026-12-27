@@ -1,13 +1,13 @@
 {
-  "model": "7-nearest-neighbours (server/predict.js)",
+  "model": "7-nearest-neighbours (backend/predict.py)",
   "method": "Stratified 5-fold cross-validation, seed 42, 8018 rows",
-  "generatedAt": "2026-12-24T18:29:34.220Z",
+  "generatedAt": "2026-12-26T16:01:51Z",
   "mean": {
     "accuracy": 0.8539529767221842,
-    "balancedAccuracy": 0.6701595591199608,
+    "balancedAccuracy": 0.6701595591199607,
     "macroF1": 0.7095069289571448,
-    "highRecall": 0.2822404371584699,
-    "highPrecision": 0.809981419546637
+    "highRecall": 0.28224043715846997,
+    "highPrecision": 0.8099814195466368
   },
   "classCounts": {
     "Low": 4592,
@@ -63,7 +63,7 @@
       "fold": 3,
       "n": 1603,
       "accuracy": 0.8459139114160948,
-      "balancedAccuracy": 0.6481388525780684,
+      "balancedAccuracy": 0.6481388525780682,
       "macroF1": 0.684533299304,
       "highRecall": 0.23333333333333334,
       "highPrecision": 0.7777777777777778

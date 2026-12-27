@@ -1,4 +1,4 @@
-"""Tests firmware/main.py on a laptop with fake hardware.  Run: npm run test:firmware
+"""Tests firmware/main.py on a laptop with fake hardware.  Run: python3 tests/firmware_test.py
 
 Fake modules stand in for MicroPython's machine, dht, network and requests.
 A fake clock makes the 10-minute cooldowns instant.

@@ -1,6 +1,7 @@
-# Not needed on the website (the api/ functions only use server/ and the dataset)
+# Not needed on the website (api/*.py only use backend/ and the dataset)
 tests/
 tools/
 firmware/
 .data/
 .env
+__pycache__/

@@ -31,17 +31,17 @@ picks the simple, safe option. Change any of them later if you disagree.
 8. **Storage:** Supabase when `SUPABASE_URL` + `SUPABASE_SECRET_KEY` are set; a local
    file (`.data/store.json`, git-ignored) on the laptop; memory on Vercel without
    Supabase (works, but forgets on restarts). The secret key is used only in
-   `server/storage.js` and goes only in the `apikey` header, as Supabase's docs require.
+   `backend/storage.py` and goes only in the `apikey` header, as Supabase's docs require.
 9. **Row level security ON with no policies**, plus `revoke all` from the public roles,
    so the public key can't read anything. Only the server can.
 10. **Online, a missing `DEVICE_KEY` blocks readings** (503) instead of accepting
     anyone's data. On the laptop it's optional, to make testing easy.
 11. **Weather is cached for 10 minutes** to stay well inside Open-Meteo's free limits.
     If it fails, decisions still work: R4 is skipped and DHT11 values are used.
-12. **Folder named `server/`, not `lib/`**, because the Python `.gitignore` ignores
+12. **Folder named `backend/` (first `server/`), not `lib/`**, because the Python `.gitignore` ignores
     `lib/`, which would silently keep the code off GitHub and Vercel.
 13. **Placeholder plants** "Plant 1/2/3" growing Wheat/Maize/Rice (the dataset only
-    knows Wheat, Maize, Rice, Cotton, Potato and Sugarcane). Change them in `server/config.js`.
+    knows Wheat, Maize, Rice, Cotton, Potato and Sugarcane). Change them in `backend/config.py`.
 
 ## Stage 2: ESP32 (MicroPython)
 
@@ -71,7 +71,7 @@ picks the simple, safe option. Change any of them later if you disagree.
 23. **The old planner moved to `planner.html`** (kept, not deleted) and the new live
     dashboard is `index.html`. The planner's 99.8% table is now labelled as supplied
     metrics from a different model, with a link to the real numbers.
-24. **Honest model numbers:** `npm run cv` runs stratified 5-fold cross-validation of
+24. **Honest model numbers:** `python3 tools/cross_validate.py` runs stratified 5-fold cross-validation of
     our own KNN (ranges rebuilt from each training fold, seed 42) and saves
     `data/knn_cv.json`, which the dashboard shows. Result: **85.4% accuracy, 67.0%
     balanced accuracy, High recall 28.2%, High precision 81.0%**. Because High recall
@@ -103,8 +103,8 @@ picks the simple, safe option. Change any of them later if you disagree.
     turns it into friendly words. The proof card is shown even when Gemini fails.
 31. **"What if" = extract → check → simulate → explain.** Gemini (or, if it's down, a
     simple regex that understands English/Hindi/Marathi keywords) pulls out numbers. Our
-    code rejects impossible values (e.g. soil 150%), runs the real `predict.js` +
-    `decide.js`, and labels the result **Simulation**. Cooldown is ignored in simulations.
+    code rejects impossible values (e.g. soil 150%), runs the real `predict.py` +
+    `decide.py`, and labels the result **Simulation**. Cooldown is ignored in simulations.
 32. **No controls in chat.** The chat endpoint has no code path that queues watering or
     changes settings. The prompt also tells Gemini to point to the PIN-protected button.
     User text is marked as untrusted in the prompt.
@@ -135,13 +135,32 @@ picks the simple, safe option. Change any of them later if you disagree.
 
 ## Stage 6: Checks
 
-41. **`npm run test:all`** runs every check: 33 Node tests (rules, storage, endpoints,
+41. **`python3 tools/run_all_checks.py`** runs every check: 45 Python tests (rules, storage, endpoints,
     chat, PWA, a sweep of 10,000+ rule combinations for unsafe watering), 17 firmware tests
     (fake pins, including 300 random server replies), the end-to-end firmware ↔ backend
     test over real HTTP, and the secret scan.
-42. **Secret scan** (`npm run check:secrets`) checks every publishable file and the git
+42. **Secret scan** (`python3 tools/check_secrets.py`) checks every publishable file and the git
     history for Supabase/Gemini keys, JWTs, filled-in env values, WiFi passwords and device
     keys, and confirms `.env`, `firmware/config.py` and `.data/` are git-ignored. It was
     tested with a planted fake key.
 43. **`.vercelignore`** keeps tests, tools and firmware off the public website (they
     contain no secrets, but there's no reason to publish them).
+
+## Python rewrite (26 Dec)
+
+44. **Backend rewritten in Python** at the team's request (the ESP32 was already Python).
+    Vercel runs each `api/*.py` file as a function with a `handler` class
+    (`BaseHTTPRequestHandler`), per Vercel's docs. Only the standard library is used, so
+    there is nothing to install and no `requirements.txt`. `.python-version` pins 3.12
+    (Vercel's default). `vercel.json` sets `"framework": null` so the old empty root
+    `main.py` is never mistaken for a Python web app.
+45. **Same behaviour, proven:** the Python model gives exactly the same cross-validation
+    results as the JavaScript one (85.4% accuracy, identical confusion matrix), and every
+    old test was ported. The browser files (`index.html`, `app.js`, `chat.js`) are unchanged.
+46. **Weather can never hold up a reading:** the Open-Meteo call has a hard 6-second limit
+    (a slow DNS lookup can ignore normal timeouts); after that the decision is made without
+    weather and the error is shown.
+47. **HTTPS on a Mac:** Python from python.org has no certificate list of its own, so the
+    backend falls back to the Mac's `/etc/ssl/cert.pem`. Certificates are still fully checked.
+48. **Bad input never crashes an endpoint:** junk JSON values count as "missing", request
+    bodies over 32 KB are refused, and errors return a short message, never a Python traceback.
